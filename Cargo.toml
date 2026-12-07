@@ -1,0 +1,21 @@
+[package]
+name = "fs-lib-system-program"
+description = "FreeSynergy library: start a program of the system (as the user or through pkexec) and hand it a private file"
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+authors = ["FreeSynergy <support@freesynergy.net>"]
+repository = "https://github.com/FreeSynergy-Net/fs-lib-system-program"
+rust-version = "1.89"
+publish = false
+
+[features]
+# Test equipment: a commander that starts nothing and writes down what it was asked. Off by default.
+fake = []
+
+[dependencies]
+tempfile = "3"
+
+[dev-dependencies]
+# The crate itself with the test double, so `cargo test` always has it.
+fs-lib-system-program = { path = ".", features = ["fake"] }
