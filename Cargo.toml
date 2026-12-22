@@ -7,7 +7,7 @@ license = "MIT OR Apache-2.0"
 authors = ["FreeSynergy <support@freesynergy.net>"]
 repository = "https://github.com/FreeSynergy-Net/fs-lib-system-program"
 rust-version = "1.89"
-publish = false
+publish = ["freesynergy"]
 
 [features]
 # Test equipment: a commander that starts nothing and writes down what it was asked. Off by default.
