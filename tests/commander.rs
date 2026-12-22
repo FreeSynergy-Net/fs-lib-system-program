@@ -13,6 +13,8 @@ fn a_program_that_is_no_absolute_path_is_never_started() {
     assert_eq!(fake.calls().len(), 0);
 }
 
+// `pkexec` and the path `/usr/bin/some` exist only on Unix: on Windows the path is not absolute and the start is refused (that is the first test's rule).
+#[cfg(unix)]
 #[test]
 fn root_rights_are_asked_through_pkexec_with_the_whole_line() {
     let fake = Fake::new(|_, _| Ok(Ended::new(Some(126), "", "no")));
